@@ -1,0 +1,16 @@
+services:
+  network-analyzer:
+    build: .
+    container_name: network-traffic-analyzer
+
+    network_mode: host
+
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+
+    volumes:
+      - ./data:/app/data
+
+    stdin_open: true
+    tty: true
